@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/library/cloudmusic">
+    <file alias="provider_config.json">provider_config.json</file>
+  </qresource>
+  <qresource prefix="/images/library">
+    <file alias="ic_library_youtube.svg">ic_library_youtube.svg</file>
+  </qresource>
+</RCC>

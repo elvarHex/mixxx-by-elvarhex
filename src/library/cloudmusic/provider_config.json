@@ -1,0 +1,47 @@
+{
+  "search": {
+    "program": "",
+    "arguments": [
+      "{query}"
+    ]
+  },
+  "playlists": {
+    "program": "",
+    "arguments": []
+  },
+  "playlist_tracks": {
+    "program": "",
+    "arguments": [
+      "{playlist_id}"
+    ]
+  },
+  "download": {
+    "program": "",
+    "arguments": [
+      "--track-id",
+      "{track_id}",
+      "--url",
+      "{source_url}",
+      "--quality",
+      "{quality}",
+      "--output",
+      "{output}"
+    ],
+    "quality": "best-audio",
+    "extension": "flac"
+  },
+  "output_schema": {
+    "tracks": [
+      "id",
+      "title",
+      "artist",
+      "duration",
+      "thumbnail_url",
+      "stream_url"
+    ],
+    "playlists": [
+      "id",
+      "title"
+    ]
+  }
+}
