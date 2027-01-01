@@ -1487,6 +1487,18 @@ add_library(
   src/library/browse/browsefeature.cpp
   src/library/browse/browsetablemodel.cpp
   src/library/browse/browsethread.cpp
+  src/library/cloudmusic/cloudmusicfeature.cpp
+  src/library/cloudmusic/cloudmusicprovider.cpp
+  src/library/cloudmusic/cloudmusictrackmodel.cpp
+  src/library/cloudmusic/cloudmusicwelcomeview.cpp
+  src/library/cloudmusic/cloudmusic.qrc
+  src/library/cloudmusic/cloudmusicfeature.h
+  src/library/cloudmusic/cloudmusicprovider.h
+  src/library/cloudmusic/cloudmusictrack.h
+  src/library/cloudmusic/cloudmusictrackmodel.h
+  src/library/cloudmusic/cloudmusicwelcomeview.h
+  src/library/cloudmusic/provider_config.json
+  src/library/cloudmusic/ic_library_youtube.svg
   src/library/browse/foldertreemodel.cpp
   src/library/columncache.cpp
   src/library/coverart.cpp
