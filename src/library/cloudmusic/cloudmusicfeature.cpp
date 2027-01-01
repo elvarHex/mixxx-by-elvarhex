@@ -84,7 +84,7 @@ void YouTubeMusicFeature::activate() {
     if (m_authenticated) {
         m_provider->loadPlaylists();
         m_trackModel->search(QString());
-        showTrackModel();
+        displayTrackModel();
     } else {
         emit switchToView(kViewName);
     }
@@ -101,9 +101,9 @@ void YouTubeMusicFeature::activateChild(const QModelIndex& index) {
     } else if (action.startsWith(QStringLiteral("playlist:"))) {
         const QString playlistId = action.mid(QStringLiteral("playlist:").size());
         m_trackModel->setPlaylistId(playlistId);
-        showTrackModel();
+        displayTrackModel();
     } else {
-        showTrackModel();
+        displayTrackModel();
     }
 }
 
@@ -145,7 +145,7 @@ void YouTubeMusicFeature::handleBrowserFinished(
 
 void YouTubeMusicFeature::showSearchResults(const QString& text) {
     m_trackModel->search(text);
-    showTrackModel();
+    displayTrackModel();
 }
 
 void YouTubeMusicFeature::installPlaylists(
@@ -157,7 +157,7 @@ void YouTubeMusicFeature::installPlaylists(
     TreeItem* playlistRoot = root->appendChild(tr("Playlist"), QStringLiteral("playlists"));
     for (const auto& playlist : playlists) {
         playlistRoot->appendChild(playlist.second,
-                QStringLiteral("playlist:") + playlist.first);
+                QStringLiteral("playlist:%1").arg(playlist.first));
     }
     root->appendChild(tr("Disconnetti"), QStringLiteral("disconnect"));
     m_sidebarModel->setRootItem(std::move(root));
@@ -185,7 +185,7 @@ void YouTubeMusicFeature::rebuildSidebar() {
     m_sidebarModel->setRootItem(std::move(root));
 }
 
-void YouTubeMusicFeature::showTrackModel() {
+void YouTubeMusicFeature::displayTrackModel() {
     emit saveModelState();
     emit showTrackModel(m_trackModel);
     emit enableCoverArtDisplay(true);

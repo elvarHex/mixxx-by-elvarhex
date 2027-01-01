@@ -39,7 +39,7 @@ class YouTubeMusicFeature final : public LibraryFeature {
 
   private:
     void rebuildSidebar();
-    void showTrackModel();
+    void displayTrackModel();
     void startBrowserProcess();
 
     QPointer<TreeItemModel> m_sidebarModel;

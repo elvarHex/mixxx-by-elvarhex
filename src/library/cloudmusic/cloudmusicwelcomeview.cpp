@@ -5,6 +5,8 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
+#include "moc_cloudmusicwelcomeview.cpp"
+
 CloudMusicWelcomeView::CloudMusicWelcomeView(QWidget* parent)
         : QWidget(parent),
           m_message(new QLabel(this)) {
@@ -23,8 +25,9 @@ CloudMusicWelcomeView::CloudMusicWelcomeView(QWidget* parent)
     auto* login = new QPushButton(tr("Accedi"), this);
     auto* explore = new QPushButton(tr("Usalo senza account"), this);
     auto* help = new QLabel(QStringLiteral("?"), this);
-    help->setToolTip(tr("Non potrai visualizzare le tue playlist personali, ma puoi comunque "
-                        "cercare brani e usare tutte le funzioni sui deck"));
+    help->setToolTip(tr(
+            "Non potrai visualizzare le tue playlist personali, ma puoi comunque "
+            "cercare brani e usare tutte le funzioni sui deck"));
     help->setAlignment(Qt::AlignCenter);
     help->setFixedSize(18, 18);
     help->setStyleSheet(QStringLiteral(

@@ -9,6 +9,8 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 
+#include "moc_cloudmusicprovider.cpp"
+
 namespace {
 
 const QString kConfigResource =
