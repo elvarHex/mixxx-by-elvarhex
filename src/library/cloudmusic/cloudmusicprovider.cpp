@@ -152,7 +152,7 @@ void CloudMusicProvider::startCommand(
                         m_activeProcesses.remove(key);
                     }
                     emit errorOccurred(tr("Avvio del processo '%1' non riuscito: %2")
-                                              .arg(program, process->errorString()));
+                                    .arg(program, process->errorString()));
                     process->deleteLater();
                 }
             });

@@ -122,7 +122,8 @@ void YouTubeMusicFeature::useAsGuest() {
     m_authenticated = false;
     rebuildSidebar();
     if (m_welcomeView) {
-        m_welcomeView->setMessage(tr("Modalità ospite attiva. Cerca brani dalla barra di ricerca."));
+        m_welcomeView->setMessage(tr(
+                "Modalità ospite attiva. Cerca brani dalla barra di ricerca."));
     }
     emit switchToView(kViewName);
 }
@@ -243,7 +244,7 @@ void YouTubeMusicFeature::startBrowserProcess() {
                 if (error == QProcess::FailedToStart) {
                     m_browserProcess = nullptr;
                     showProviderError(tr("Avvio del browser non riuscito: %1")
-                                              .arg(process->errorString()));
+                                    .arg(process->errorString()));
                     process->deleteLater();
                 }
             });
