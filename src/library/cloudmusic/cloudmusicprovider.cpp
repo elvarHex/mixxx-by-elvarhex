@@ -8,6 +8,7 @@
 #include <QJsonParseError>
 #include <QRegularExpression>
 #include <QSaveFile>
+#include <utility>
 
 #include "moc_cloudmusicprovider.cpp"
 
@@ -297,7 +298,9 @@ bool CloudMusicProvider::prepareTrackForDeck(
             {QStringLiteral("{output}"), filePath},
             {QStringLiteral("{quality}"), quality}};
     QStringList arguments;
-    for (const QJsonValue& value : command.value(QStringLiteral("arguments")).toArray()) {
+    const QJsonArray commandArguments =
+            command.value(QStringLiteral("arguments")).toArray();
+    for (const QJsonValue& value : std::as_const(commandArguments)) {
         arguments.append(substituted(value.toString(), values));
     }
 
@@ -346,7 +349,9 @@ QStringList CloudMusicProvider::commandArguments(
         const QJsonObject& command,
         const QHash<QString, QString>& values) const {
     QStringList arguments;
-    for (const QJsonValue& value : command.value(QStringLiteral("arguments")).toArray()) {
+    const QJsonArray commandArguments =
+            command.value(QStringLiteral("arguments")).toArray();
+    for (const QJsonValue& value : std::as_const(commandArguments)) {
         arguments.append(substituted(value.toString(), values));
     }
     return arguments;
