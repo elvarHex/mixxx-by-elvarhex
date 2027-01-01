@@ -36,16 +36,16 @@ CloudMusicProvider::CloudMusicProvider(QString settingsPath, QObject* parent)
 void CloudMusicProvider::initialize() {
     loadConfiguration();
     if (!QDir().mkpath(m_cacheDirectory)) {
-        emit errorOccurred(tr("Impossibile creare la cache di YouTube Music: %1")
-                                   .arg(m_cacheDirectory));
+        emit errorOccurred(tr("Creazione della cache YouTube Music non riuscita: %1")
+                        .arg(m_cacheDirectory));
     }
 }
 
 bool CloudMusicProvider::loadConfiguration() {
     const QString directory = QDir(m_settingsPath).filePath(QStringLiteral("cloudmusic"));
     if (!QDir().mkpath(directory)) {
-        emit errorOccurred(tr("Impossibile creare la cartella di configurazione: %1")
-                                   .arg(directory));
+        emit errorOccurred(tr("Creazione della cartella di configurazione non riuscita: %1")
+                        .arg(directory));
         return false;
     }
 
@@ -62,22 +62,22 @@ bool CloudMusicProvider::loadConfiguration() {
         if (!target.open(QIODevice::WriteOnly) ||
                 target.write(example.readAll()) < 0 ||
                 !target.commit()) {
-            emit errorOccurred(tr("Impossibile scrivere la configurazione: %1")
-                                       .arg(configPath));
+            emit errorOccurred(tr("Scrittura della configurazione non riuscita: %1")
+                            .arg(configPath));
             return false;
         }
     }
 
     if (!configFile.open(QIODevice::ReadOnly)) {
-        emit errorOccurred(tr("Impossibile leggere la configurazione: %1")
-                                   .arg(configPath));
+        emit errorOccurred(tr("Lettura della configurazione non riuscita: %1")
+                        .arg(configPath));
         return false;
     }
     QJsonParseError parseError;
     const QJsonDocument document = QJsonDocument::fromJson(configFile.readAll(), &parseError);
     if (parseError.error != QJsonParseError::NoError || !document.isObject()) {
         emit errorOccurred(tr("Configurazione YouTube Music non valida: %1")
-                                   .arg(parseError.errorString()));
+                        .arg(parseError.errorString()));
         return false;
     }
     m_configuration = document.object();
@@ -125,13 +125,13 @@ void CloudMusicProvider::startCommand(
     const QString keyName = kind == CommandKind::Search
             ? QStringLiteral("search")
             : kind == CommandKind::Playlists
-                    ? QStringLiteral("playlists")
-                    : QStringLiteral("playlist_tracks");
+            ? QStringLiteral("playlists")
+            : QStringLiteral("playlist_tracks");
     const QJsonObject command = m_configuration.value(keyName).toObject();
     const QString program = command.value(QStringLiteral("program")).toString();
     if (program.trimmed().isEmpty()) {
-        emit errorOccurred(tr("Configura il comando '%1' in provider_config.json.")
-                                   .arg(keyName));
+        emit errorOccurred(tr("Configura il programma associato a '%1' in provider_config.json.")
+                        .arg(keyName));
         return;
     }
 
@@ -143,14 +143,16 @@ void CloudMusicProvider::startCommand(
             [this, process, kind](int exitCode, QProcess::ExitStatus exitStatus) {
                 handleCommandFinished(process, kind, exitCode, exitStatus);
             });
-    connect(process, &QProcess::errorOccurred, this,
+    connect(process,
+            &QProcess::errorOccurred,
+            this,
             [this, process, key, program](QProcess::ProcessError error) {
                 if (error == QProcess::FailedToStart) {
                     if (m_activeProcesses.value(key) == process) {
                         m_activeProcesses.remove(key);
                     }
-                    emit errorOccurred(tr("Avvio del comando '%1' non riuscito: %2")
-                                               .arg(program, process->errorString()));
+                    emit errorOccurred(tr("Avvio del processo '%1' non riuscito: %2")
+                                              .arg(program, process->errorString()));
                     process->deleteLater();
                 }
             });
@@ -172,9 +174,9 @@ void CloudMusicProvider::handleCommandFinished(
     const QByteArray errorOutput = process->readAllStandardError();
     process->deleteLater();
     if (exitStatus != QProcess::NormalExit || exitCode != 0) {
-        emit errorOccurred(tr("Comando YouTube Music terminato con errore (%1): %2")
-                                   .arg(exitCode)
-                                   .arg(QString::fromLocal8Bit(errorOutput).trimmed()));
+        emit errorOccurred(tr("Processo YouTube Music terminato con errore (%1): %2")
+                        .arg(exitCode)
+                        .arg(QString::fromLocal8Bit(errorOutput).trimmed()));
         return;
     }
 
@@ -198,7 +200,7 @@ bool CloudMusicProvider::parseTracks(
     const QJsonDocument document = QJsonDocument::fromJson(output, &parseError);
     if (parseError.error != QJsonParseError::NoError) {
         emit errorOccurred(tr("Risposta di ricerca JSON non valida: %1")
-                                   .arg(parseError.errorString()));
+                        .arg(parseError.errorString()));
         return false;
     }
     const QJsonArray array = resultArray(document, QStringLiteral("tracks"));
@@ -232,7 +234,7 @@ bool CloudMusicProvider::parsePlaylists(const QByteArray& output,
     const QJsonDocument document = QJsonDocument::fromJson(output, &parseError);
     if (parseError.error != QJsonParseError::NoError) {
         emit errorOccurred(tr("Risposta delle playlist JSON non valida: %1")
-                                   .arg(parseError.errorString()));
+                        .arg(parseError.errorString()));
         return false;
     }
     const QJsonArray array = resultArray(document, QStringLiteral("playlists"));
@@ -272,7 +274,7 @@ bool CloudMusicProvider::prepareTrackForDeck(
     const QJsonObject command = m_configuration.value(QStringLiteral("download")).toObject();
     const QString program = command.value(QStringLiteral("program")).toString();
     if (program.trimmed().isEmpty()) {
-        emit errorOccurred(tr("Configura il comando 'download' in provider_config.json."));
+        emit errorOccurred(tr("Configura il programma di download in provider_config.json."));
         return false;
     }
     const QString extension = command.value(QStringLiteral("extension"))
@@ -307,8 +309,8 @@ bool CloudMusicProvider::prepareTrackForDeck(
     QProcess process;
     process.start(program, arguments);
     if (!process.waitForStarted(5000)) {
-        emit errorOccurred(tr("Avvio del comando di download non riuscito: %1")
-                                   .arg(process.errorString()));
+        emit errorOccurred(tr("Avvio del programma di download non riuscito: %1")
+                        .arg(process.errorString()));
         return false;
     }
     if (!process.waitForFinished(15 * 60 * 1000)) {
@@ -321,9 +323,9 @@ bool CloudMusicProvider::prepareTrackForDeck(
             !QFileInfo::exists(filePath) || QFileInfo(filePath).size() == 0) {
         QFile::remove(filePath);
         emit errorOccurred(tr("Download del brano %1 non riuscito: %2")
-                                   .arg(trackId,
-                                           QString::fromLocal8Bit(process.readAllStandardError())
-                                                   .trimmed()));
+                        .arg(trackId,
+                                QString::fromLocal8Bit(process.readAllStandardError())
+                                        .trimmed()));
         return false;
     }
     *outputPath = filePath;

@@ -5,10 +5,9 @@
 
 #include "library/cloudmusic/cloudmusicprovider.h"
 #include "library/trackcollectionmanager.h"
+#include "moc_cloudmusictrackmodel.cpp"
 #include "track/track.h"
 #include "track/trackref.h"
-
-#include "moc_cloudmusictrackmodel.cpp"
 
 CloudMusicTrackModel::CloudMusicTrackModel(QObject* parent,
         TrackCollectionManager* trackCollectionManager,

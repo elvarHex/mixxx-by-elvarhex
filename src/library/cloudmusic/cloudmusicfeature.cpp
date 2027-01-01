@@ -27,7 +27,8 @@ YouTubeMusicFeature::YouTubeMusicFeature(Library* library, UserSettingsPointer c
           m_sidebarModel(new TreeItemModel(this)),
           m_provider(new CloudMusicProvider(config->getSettingsPath(), this)),
           m_trackModel(new CloudMusicTrackModel(this,
-                  library->trackCollectionManager(), m_provider)),
+                  library->trackCollectionManager(),
+                  m_provider)),
           m_authenticated(config->getValue(
                   ConfigKey(kPreferenceGroup, kAuthenticatedKey), false)) {
     connect(m_provider,
@@ -71,12 +72,18 @@ void YouTubeMusicFeature::bindLibraryWidget(
     auto* welcomeView = new CloudMusicWelcomeView();
     m_welcomeView = welcomeView;
     libraryWidget->registerView(kViewName, welcomeView);
-    connect(welcomeView, &CloudMusicWelcomeView::loginRequested,
-            this, &YouTubeMusicFeature::startLogin);
-    connect(welcomeView, &CloudMusicWelcomeView::exploreRequested,
-            this, &YouTubeMusicFeature::useAsGuest);
-    connect(welcomeView, &CloudMusicWelcomeView::searchRequested,
-            this, &YouTubeMusicFeature::showSearchResults);
+    connect(welcomeView,
+            &CloudMusicWelcomeView::loginRequested,
+            this,
+            &YouTubeMusicFeature::startLogin);
+    connect(welcomeView,
+            &CloudMusicWelcomeView::exploreRequested,
+            this,
+            &YouTubeMusicFeature::useAsGuest);
+    connect(welcomeView,
+            &CloudMusicWelcomeView::searchRequested,
+            this,
+            &YouTubeMusicFeature::showSearchResults);
 }
 
 void YouTubeMusicFeature::activate() {
@@ -217,7 +224,7 @@ void YouTubeMusicFeature::startBrowserProcess() {
     const QString profile = QDir(m_pConfig->getSettingsPath())
                                     .filePath(QStringLiteral("cloudmusic_profile"));
     if (!QDir().mkpath(profile)) {
-        showProviderError(tr("Impossibile creare il profilo del browser: %1").arg(profile));
+        showProviderError(tr("Creazione del profilo del browser non riuscita: %1").arg(profile));
         return;
     }
     auto* process = new QProcess(this);
@@ -229,11 +236,13 @@ void YouTubeMusicFeature::startBrowserProcess() {
                 handleBrowserFinished(exitCode, exitStatus);
                 process->deleteLater();
             });
-    connect(process, &QProcess::errorOccurred, this,
+    connect(process,
+            &QProcess::errorOccurred,
+            this,
             [this, process](QProcess::ProcessError error) {
                 if (error == QProcess::FailedToStart) {
                     m_browserProcess = nullptr;
-                    showProviderError(tr("Impossibile avviare il browser: %1")
+                    showProviderError(tr("Avvio del browser non riuscito: %1")
                                               .arg(process->errorString()));
                     process->deleteLater();
                 }
