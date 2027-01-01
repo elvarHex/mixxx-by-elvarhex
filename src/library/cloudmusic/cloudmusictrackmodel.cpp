@@ -162,25 +162,32 @@ void CloudMusicTrackModel::sort(int column, Qt::SortOrder order) {
         return;
     }
     beginResetModel();
-    std::stable_sort(m_tracks.begin(), m_tracks.end(), [column, order](const CloudMusicTrack& left, const CloudMusicTrack& right) {
-        if (column == 1) {
-            const int comparison = QString::compare(
-                    left.artist, right.artist, Qt::CaseInsensitive);
-            return order == Qt::AscendingOrder ? comparison < 0 : comparison > 0;
-        }
-        if (column == 2) {
-            const int comparison = QString::compare(
-                    left.title, right.title, Qt::CaseInsensitive);
-            return order == Qt::AscendingOrder ? comparison < 0 : comparison > 0;
-        }
-        if (column == 3) {
-            return order == Qt::AscendingOrder
-                    ? left.durationSeconds < right.durationSeconds
-                    : left.durationSeconds > right.durationSeconds;
-        }
-        const int comparison = QString::compare(left.providerId(), right.providerId());
-        return order == Qt::AscendingOrder ? comparison < 0 : comparison > 0;
-    });
+    std::stable_sort(m_tracks.begin(),
+            m_tracks.end(),
+            [column, order](
+                    const CloudMusicTrack& left, const CloudMusicTrack& right) {
+                if (column == 1) {
+                    const int comparison = QString::compare(
+                            left.artist, right.artist, Qt::CaseInsensitive);
+                    return order == Qt::AscendingOrder ? comparison < 0
+                                                       : comparison > 0;
+                }
+                if (column == 2) {
+                    const int comparison = QString::compare(
+                            left.title, right.title, Qt::CaseInsensitive);
+                    return order == Qt::AscendingOrder ? comparison < 0
+                                                       : comparison > 0;
+                }
+                if (column == 3) {
+                    return order == Qt::AscendingOrder
+                            ? left.durationSeconds < right.durationSeconds
+                            : left.durationSeconds > right.durationSeconds;
+                }
+                const int comparison =
+                        QString::compare(left.providerId(), right.providerId());
+                return order == Qt::AscendingOrder ? comparison < 0
+                                                   : comparison > 0;
+            });
     m_rowsByTrackId.clear();
     endResetModel();
 }
